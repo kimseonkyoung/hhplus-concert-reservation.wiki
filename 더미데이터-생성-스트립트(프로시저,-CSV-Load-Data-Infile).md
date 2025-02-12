@@ -280,13 +280,14 @@ public class FileUtil {
 
 이후 절차
 
+| 번호 | 작업 | 명령어 |
+|------|---------------------------------|-----------------------------------------------------------|
+| 1️⃣ | Java로 CSV 파일 생성 | `java XXXCSVGenerator` |
+| 2️⃣ | Docker 컨테이너 실행 | `docker-compose up -d` |
+| 3️⃣ | MySQL 컨테이너 접속 | `docker exec -it mysql_container mysql -u root -p` |
+| 4️⃣ | insert_csv.sql 실행 | `docker exec -it mysql_container mysql -u root -p -e "SOURCE /docker-entrypoint-initdb.d/insert_csv.sql;"` |
+| 5️⃣ | 데이터 확인 | `SELECT COUNT(*) FROM user;` <br> `SELECT COUNT(*) FROM XXX;` <br> `SELECT COUNT(*) FROM XXX;` |
 
-|-- | -- | --|
-|1️⃣ Java로 CSV 파일 생성 | XXX.csv, XXX.csv, XXX.csv 파일 생성 | java XXXCSVGeneratorjava |XXXCSVGeneratorjava XXXCSVGenerator|
-|2️⃣ Docker 컨테이너 실행 | MySQL 컨테이너 실행 (db-data 폴더 공유) | docker-compose up -d|
-|3️⃣ MySQL 컨테이너 접속 | MySQL 내부에서 CSV 파일 로드 준비 | docker exec -it mysql_container mysql -u root -p|
-|4️⃣ insert_csv.sql실행 | CSV 파일을 MySQL에 삽입 (LOAD DATA INFILE) | docker exec -it mysql_container mysql -u root -p -e "SOURCE /docker-entrypoint-initdb.d/insert_csv.sql;"|
-|5️⃣ 데이터 확인 | 삽입된 데이터 개수 확인 | SELECT COUNT(*) FROM user;SELECT COUNT(*) FROM XXX;SELECT COUNT(*) FROM XXX;|
 
 ### insert_csv.sql 파일을 db-data/ 폴더에 생성하여 한 번에 실행 예시
 
